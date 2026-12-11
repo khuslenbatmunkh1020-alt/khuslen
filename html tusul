@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongolTuuh.mn | Монголын түүх</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000000;
+    color: white;
+}
+
+header {
+    background: #111111;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c99b45;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e5b85c;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #e5b85c;
+}
+
+nav a.active {
+    color: #e5b85c;
+}
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.3)),
+    url("https://upload.wikimedia.org/wikipedia/commons/9/98/Chinggis_Khaan_statue_Complex.jpg")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #e8bd65;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #c99b45;
+    color: #101820;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: #e8bd65;
+    margin-bottom: 40px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 35px;
+    padding: 15px;
+    border: 1px solid #c99b45;
+    border-radius: 8px;
+    background: #111111;
+    color: white;
+    font-size: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #171717;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+    border: 1px solid #354653;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #c99b45;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #e8bd65;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c7d0d8;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card a {
+    color: #e8bd65;
+    text-decoration: none;
+}
+
+.person-card {
+    min-height: 235px;
+    background: linear-gradient(145deg, #171717, #262626);
+}
+
+.person-card .card-content {
+    height: 100%;
+}
+
+.person-card h3 {
+    font-size: 21px;
+    color: white;
+}
+
+.person-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.person-card .years {
+    display: inline-block;
+    color: #101820;
+    background: #c99b45;
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #c99b45;
+}
+
+.timeline-item {
+    width: 50%;
+    padding: 20px 35px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) { margin-left: 50%; }
+.timeline-item:nth-child(even) { text-align: right; }
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    background: #e8bd65;
+    border-radius: 50%;
+}
+
+.timeline-item:nth-child(odd)::before { left: -7px; }
+.timeline-item:nth-child(even)::before { right: -7px; }
+
+.timeline-item h3 { color: #e8bd65; margin-bottom: 8px; }
+.timeline-item p { color: #c7d0d8; line-height: 1.6; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 10px;
+}
+
+.stat {
+    text-align: center;
+    padding: 25px;
+    background: #111111;
+    border: 1px solid #354653;
+    border-radius: 10px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: #e8bd65;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.8);
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+    max-width: 650px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #171717;
+    border: 1px solid #c99b45;
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.modal-content h2 { color: #e8bd65; margin-bottom: 15px; }
+.modal-content p { line-height: 1.8; color: #c7d0d8; }
+
+.modal-close {
+    float: right;
+    border: 0;
+    background: none;
+    color: #e8bd65;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111111;
+    color: #aaa;
+    border-top: 2px solid #c99b45;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .timeline::before { left: 10px; }
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+        padding-left: 35px;
+    }
+    .timeline-item:nth-child(odd)::before,
+    .timeline-item:nth-child(even)::before { left: 3px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🇲🇳 MongolTuuh.mn</div>
+
+    <nav>
+        <a href="#home">Нүүр</a>
+        <a href="#history">Түүх</a>
+        <a href="#people">Түүхэн гавьяат хүмүүс</a>
+        <a href="#facts">Түүхэн баримт ба соёл</a>
+        <a href="#timeline">Он цагийн хэлхээс</a>
+        <a href="#about">Бидний тухай</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Монголын түүхээр аялцгаая</h1>
+
+        <p>
+        Монголын түүх нь эртний нүүдэлчдийн нэгдэл, Их Хүннү
+        Улс, Их Монгол Улс, эзэнт гүрэн, тусгаар тогтнолын
+        хувьсгал болон орчин үеийн ардчилсан хөгжлийг хамарна.
+        Уг нь он цагийн дарааллаар ангилж, амар ойлгомжтой
+        тайлбар, соёлын өв, агуу хүмүүсийн түүхийг танилцуулна.
+        </p>
+
+        <a href="#history" class="btn">Түүх үзэх →</a>
+    </div>
+</div>
+
+<section id="history">
+    <h2 class="section-title">Монголын түүх</h2>
+
+    <input
+        class="search"
+        type="text"
+        id="search"
+        placeholder="Түүхэн сэдэв хайх..."
+        onkeyup="searchHistory()"
+    >
+
+    <div class="cards" id="cards">
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Xiongnu_chieftain_%28black_backgrouond%29.jpg" alt="Хүннү эрхэм, түүхэн дүрслэл">
+            <div class="card-content">
+                <h3>Хүннү гүрэн</h3>
+                <p>Хүннү гүрэн МЭӨ III зуунаас МЭ I зууныг хүртэл төвлөрсөн нүүдэлчдийн төр улсаар оршсон. Тэр үеийн Мөдө хаан Хүннү овог аймгуудыг нэгдүүлж, Хятадуудтай дипломат харилцаа, худалдаа, цэргийн тулалдаанаар өрсөлдсөн.</p>
+                <a href="#" class="detail-link" data-title="Хүннү гүрэн" data-text="Хүннү гүрэн нь МЭӨ III зуунаас МЭ I зууныг хүртэл төв Азид хүчирхэг нүүдэлчдийн улсаар оршсон. Мөдө хаан 209 тэргүүний дор олон овог аймгийг нэгдүүлж, Хятадын Хань гүрэнтэй дипломат харилцаа болон цэргийн өрсөлдөөнийг параллель явуулсан. Түүний цэргийн бүтэц арван арваас бүрдсэн анги хэсгийг ашиглаж, ачаа тээвэр, морьдын бодлогыг сайжруулсан.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mongol_Empire_at_its_extent.png" alt="Их Монгол Улсын газар нутаг">
+            <div class="card-content">
+                <h3>Их Монгол Улс</h3>
+                <p>1206 онд Чингис хаан Монголын овог аймгуудыг нэгдүүлж Их Монгол Улсыг байгуулсан. Ардын удирдлага, цэргийн 10, 100, 1000, 10 мянгатын тоот, Их Засаг хууль зэрэг тогтолцоо улсыг хүчирхэгжүүлсэн.</p>
+                <a href="#" class="detail-link" data-title="Их Монгол Улс" data-text="1206 онд Хангал Толгойн Чуулганд Тэмүжин Чингис хаан хэмээн өргөмжлөгдөж Их Монгол Улсыг байгуулсан. Өндөр титэм төдийгүй армины бүтэц арван, зуун, мянган, арван мянганд хуваагдсан. Овог аймгийн ялгааг багасгаж, чадамжтай хүн бүрийг захиргаанд татсан. Их Засаг хууль болон албан ёсны ёс заншил улсыг тогтвортой болгов.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Mongolian_Empire_Mongol_Mounted_Warrior.jpg" alt="Монголын эзэнт гүрний морин цэрэг, түүхэн дүрслэл">
+            <div class="card-content">
+                <h3>Монголын эзэнт гүрэн</h3>
+                <p>Монголын эзэнт гүрэн Евразийн олон орныг хамарсан томоохон улс төрийн холбоо болсон. Хурдтай захиргаа, худалдааны зам, поштоны систем, үнэн зөв мэдээлэл дамжуулах замаар соёл, технологи, худалдааг өргөн тархуулав.</p>
+                <a href="#" class="detail-link" data-title="Монголын эзэнт гүрэн" data-text="Монголын эзэнт гүрэн XIII–XIV зууны үед Евразийн томоохон газар нутгийг хамарсан. Чингис хааны залгамжлагчид Ордны Улс, Юань гүрэн, Илханын Улс, Чагатай хаант улсуудыг байгуулсан. Морин шуудан, тамга тэмдэгт хэрэгсэл, худалдааны зам, хэл шинжилгээний өргөн чанар эвгүй бүс нутгуудад холбоог өгсөн.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Sharav_bogd_khan.jpg" alt="Богд хаант Монголын VIII Богд Жавзандандамбын зураг">
+            <div class="card-content">
+                <h3>Богд хаант Монгол</h3>
+                <p>1911 онд Манжийн ноёрхлоос ангижрахын тулд үндэсний хөдөлгөөн өрнөж, Богд хаант төр байгуулагдав. 1921, 1924 оны өөрчлөлтүүдэд тус улсуудын төрийн байгуулалт шинэчилэгдэж, үндсэн хууль тогтоолын шинэ эрин эхэлсэн.</p>
+                <a href="#" class="detail-link" data-title="Богд хаант Монгол" data-text="1911 онд Хятадын Манжийн Чинг гүрний ноёрхолд дуусгавар тавих Үндэсний хувьсгал өрнөж, VIII Богд Жавзандандамба хаан өргөмжлөгдсөн. Тусгаар тогтсон Богд хаант Монгол Улсыг сэргээн байгуулав. 1921 оны хувьсгалын дараа 1924 онд БНМАУ төрийн тогтолцоо байгуулагдаж Үндсэн хуулийн орчин тогтожээ.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="people">
+    <h2 class="section-title">Түүхэн гавьяат хүмүүс</h2>
+    <div class="cards">
+        <div class="card person-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Modu_Chanyu.jpg" alt="Мөдө хааны зураг">
+            <div class="card-content">
+                <span class="years">МЭӨ 234–174 он</span>
+                <h3>Мөдө хаан</h3>
+                <p>Мөдө хаан нүүдэлчдийн олон овог аймгийг нэгтгэж Хүннү Улсыг төвлөрүүлсэн анхны эзэнт гүрнүүдийн удирдагч юм. Тэрээр цэргийн байгууллага, захиргааны тогтолцоо, гадаад харилцааг хүчтэйгээр эмх цэгцтэй болгосон.</p>
+                <a href="#" class="detail-link" data-title="Мөдө хаан" data-text="Мөдө хаан Хүннүн МЭӨ III зууны дундуур төрж, МЭӨ 209 онд хаан болсон. Хятадын Хань гүрэнтэй тулалдаж, нүүдэлчдийн нэгдсэн цэргийн хүчийг бий болгож, худалдааны харилцааг өргөжүүлсэн. Түүнд Хүннү гүрний төвлөрсөн захиргаа, цэргийн систем, гадаад бодлогын үндэс тавигдсан.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/YuanEmperorAlbumGenghisPortrait.jpg" alt="Чингис хааны зураг">
+            <div class="card-content">
+                <span class="years">1155–1227 он</span>
+                <h3>Чингис хаан</h3>
+                <p>Чингис хаан овог аймгийн зөрчилд шалтгаалан хуваагдсан газрыг нэгдүүлж Их Монгол Улсыг байгуулсан удирдагч юм. Тэрбээр гэр бүлийн эрх бус урьдчилсан байгуулалтад үндэслэн бүх хүний үнэлэмжийг чадвар эзэмшсэн хөдөлгөөний зарчмаар тогтоосон.</p>
+                <a href="#" class="detail-link" data-title="Чингис хаан" data-text="Тэмүжин өөдөөс эхэлсэн бага насны бэрхшээл, овог аймгийн зөрчилтэй тулгарч 1206 онд бүх монгол овог аймгийг нэгдүүлэв. Тэрээр Их Засаг хууль, цэргийн байгууламж, захиргааны дүрэм тогтоож, амжилтаараа эрх, хууль дээдлэн зохион байгуулсан. Түүний залгамжлагчид Еуроп, Орос, Хятад хүртэл хүрсэн улс орнуудтай холбоотой гүрэн байгуулсан.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/BogdKhan.jpg" alt="VIII Богд Жавзандандамбын зураг">
+            <div class="card-content">
+                <span class="years">1869–1924 он</span>
+                <h3>VIII Богд Жавзанданба</h3>
+                <p>VIII Богд Жавзандандамба Монголын шашин, соёлын тэргүүн бөгөөд 1911 онд Богд хаант улсын үед төрийн тэргүүнээр ажилласан. Түүнд эргэлдэх хугацаа, тусгаар тогтнолын хүч, хамтадаа лам сүмийн шашны эрхээ сэргээн баясгалан өгөх үүрэг орсон.</p>
+                <a href="#" class="detail-link" data-title="VIII Богд Жавзанданба" data-text="VIII Богд Жавзандандамба 1869 онд төрж 1924 он хүртэл амьдарсан. Тэрбээр Тибетийн лам нарын шашны хүрээ, Монголын хаант засаглалын үзэл баримтлалын төв байсан. 1911 оны Үндэсний хувьсгалын үед Богд хаант Монгол Улсын хаан өргөмжлөгдөж, шашин ба төрийн хоёр чиглэлийг холбосон удирдагч болжээ.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Sukhbaatar.jpg" alt="Дамдин Сүхбаатарын зураг">
+            <div class="card-content">
+                <span class="years">1893–1923 он</span>
+                <h3>Д.Сүхбаатар</h3>
+                <p>Дамдин Сүхбаатар нь 1921 оны Ардчилсан хувьсгалын цэргийн удирдагч, хөшөөгөө байгуулсан зүтгэлтэн юм. Түүний удирдлаган дор Монголын тусгаар тогтнолыг баталгаажуулахад хувьсгалын гол хүч үзүүлсэн.</p>
+                <a href="#" class="detail-link" data-title="Дамдин Сүхбаатар" data-text="Дамдин Сүхбаатар 1893 онд Монголын Чойбалсан хотод төрсөн. Тэрээр цэргийн сургалтанд оролцож, хувийн армины удирдагч болж, 1921 оны Ардчилсан хувьсгалын гол удирдагчийн нэгээ бүрдүүлсэн. Үнэн зөв шударга байхыг уриалж, тусгаар тогтнолын үндэс суурийг батлан хамгаалах зорилгоор ажилласан.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="facts">
+    <h2 class="section-title">Түүхэн баримт ба соёл</h2>
+    <div class="cards">
+        <div class="card person-card">
+            <div class="card-content">
+                <span class="years">Монгол бичиг</span>
+                <h3>Бичиг үсэг</h3>
+                <p>Монгол бичиг нь Үйгүрийн бичгийн үсгээс гарсан уламжлалт босоо бичиг. Зүүнээс баруун тийш босоо эгнээнд бичигддэг онцлогтой. Ном, захидал, язгууртны бичиг баримт, сүм хийдийн номлолд өргөн ашиглагдсан.</p>
+                <a href="#" class="detail-link" data-title="Монгол бичиг" data-text="Монгол бичиг нь Үйгүрийн угсаа бичгээс гарсан. Түүнийг Тататунга шүтэгч монголд бүтээн байгуулж, XIII зууны эхэн үед түгээжээ. Зүүнээс баруун тийш босоо шугамаар бичигддэг. Монгол Улсын төрийн захиргаа, шашны ном зохиол, түүхэн толь бичиг, захидал зэрэгт өргөн ашиглагдсан.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <div class="card-content">
+                <span class="years">Нүүдэлчийн өв</span>
+                <h3>Гэрийн соёл</h3>
+                <p>Гэр нь модон тосол, эвэр, арьс, ноос хангамжтай нүүдэлчдийн орон сууц. Богино хугацаанд эвлүүлж, задлах боломжтой, дулаан хадгалалттай. Хэрүүл, ноосны даавуугаар хуурай үсэг, өрөөнд малын өвсийг байрлуулах хэлбэртэй.</p>
+                <a href="#" class="detail-link" data-title="Гэрийн соёл" data-text="Монгол гэр нь модон ханын хүрээ, утастай даавуугаар баригдан, бээлий ширхэгээр хамгаалагдсан нүүдэлчдийн байшин юм. Тэрхэн хөдөөгийн зоогтой тул барих, задлах хүртэл хурдан. Цаг агаарын температур, малын үүрэлт, нөхцөл байдлын дагуу хуваарилагдсан өрөөнд гэрэл, гал, ачаа байрлуулдаг.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <div class="card-content">
+                <span class="years">Яагаад чухал вэ</span>
+                <h3>Наадам баяр</h3>
+                <p>Монголын Үндэсний наадамд бөх барилдаан, морь уралдаан, сум харваа гэсэн “эрийн гурван наадам” багтдаг. Эдгээр урлаг нь нүүдэлчдийн хүч, хурд, нарийн нүдтэй мэргэн байдал, эрүүл биений сорилтыг төлөөлдөг.</p>
+                <a href="#" class="detail-link" data-title="Наадам" data-text="Монголын Үндэсний наадамд бөх барилдаан, морь уралдаан, сум харваа гэсэн эрийн гурван наадам багтана. Наадам нь нүүдэлчдийн цэргийн бэлтгэл, хүч чадал, хурд, нарийн мэргэн байдалд тулгуурлагджээ. Ардын даашинз, бүжиг, уртын дуу, мэндчилгээний зан үйлтэй хамт монголын соёлын том баяр болсон.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+
+        <div class="card person-card">
+            <div class="card-content">
+                <span class="years">Ардын дуу</span>
+                <h3>Хөөмий урлаг</h3>
+                <p>Монгол хөөмий бол нэг хүний хоолойгоор янз бүрийн өнгөлөг давтамжийг нэгэн зэрэг гаргах урлаг. Урт дуун дуу нь өргөн газар нутгийн уянгатайг дүрслэх бөгөөд байгалийн гол, тал, малын амьтан, нүүдэлчдийн амьдралтай холбоотой.</p>
+                <a href="#" class="detail-link" data-title="Хөөмий урлаг" data-text="Хөөмий урлаг нь нэг хүний хоолойгоор үндсэн дууг гаргаж, түүний дээд давтамжийг тусгайлан сэлгээтэй болгож олон өнгө, эгшиг гаргадаг. Урт дуун дуулал, төөлж хангайн аялгуу нь байгалийн гол мөрөн, уулын орчин, малын амьдралд уянгатан хэмнэлтэй холбогддог.">Дэлгэрэнгүй →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="timeline">
+    <h2 class="section-title">Он цагийн хэлхээс</h2>
+    <div class="stats">
+        <div class="stat"><strong>III мянган жил</strong><span>Нүүдэлчдийн соёлын түүх</span></div>
+        <div class="stat"><strong>1206 он</strong><span>Их Монгол Улс байгуулсан</span></div>
+        <div class="stat"><strong>1921 он</strong><span>Монгол Улсын хувьсгал</span></div>
+        <div class="stat"><strong>2026 он</strong><span>Монголын орчин үе</span></div>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item"><h3>МЭӨ III зуун — МЭ I зуун</h3><p>Хүннү гүрэн Эртний нүүдэлчдийн нэгдэл бөгөөд Хятадын Хань гүрэнтэй өрсөлдсөн. Мөдө хааны үед улс төр, цэргийн байгууллагыг хэрхэн зохион байгуулсныг түүхэн эх сурвалж тэмдэглэсэн.</p></div>
+        <div class="timeline-item"><h3>VIII–IX зуун</h3><p>Монголын нутаг дэвсгэрт түрэг болон Уйгарийн улсууд өрнөж худалдаа, шашин, бичиг үсэг, хотын соёлд нөлөөлсөн. Үүнийг монголын үндэсний нүүдэлчдийн соёлын эхлэлд тооцно.</p></div>
+        <div class="timeline-item"><h3>1206 он</h3><p>Тэмүжин Чингис хаан болсон. Овог аймгуудыг нэгдүүлж Их Монгол Улсыг байгуулав. Үл хамаарах овог аймгуудыг цэргийн, захиргааны нэг системд нэгтгэв.</p></div>
+        <div class="timeline-item"><h3>1911 он</h3><p>Манжийн Чинг гүрэн сулрах үед Монголын эрхэм удирдагчид үндэсний тусгаар тогтнолыг зарлаж VIII Богд Жавзандандамбыг хаан өргөмжилж Богд хаант Монгол Улсыг бүрдүүлсэн.</p></div>
+        <div class="timeline-item"><h3>1921 он</h3><p>Хөдөөгийн хөдөлгөөн, тусгаар тогтнолын хүчин чармайлтаар тусгаар тогтнолын шинэ засаглал байгуулагдав. Д.Сүхбаатар, Д.Чойбалсан зэрэг удирдагчид төрийн өөрчлөлтөд оролцсон.</p></div>
+        <div class="timeline-item"><h3>1992 он</h3><p>Монгол Улсын шинэ Үндсэн хууль батлагдаж ардчилсан сонгуулийн тогтолцоо, олон намын улс төр, хүний эрхийн хамгаалалт, зах зээлийн эдийн засгийн шинэчлэл эхэлсэн.</p></div>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">Бидний тухай</h2>
+    <p style="text-align:center; line-height:2; color:#c7d0d8;">
+        MongolTuuh.mn нь Монголын түүх, соёл,
+        өв уламжлалыг залуу үед түгээн дэлгэрүүлэх
+        зорилготой боловсролын төсөл юм.
+    </p>
+</section>
+
+<div class="modal" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Хаах">×</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+    </div>
+</div>
+<footer>
+    © 2026 MongolTuuh.mn | Монголын түүхээ хайрлая 🇲🇳
+</footer>
+
+<script>
+function searchHistory() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+
+        card.style.display = text.includes(input)
+            ? "block"
+            : "none";
+    });
+}
+
+document.querySelectorAll(".detail-link").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventEvent?.();
+        event.preventDefault();
+        document.getElementById("modalTitle").textContent = link.dataset.title;
+        document.getElementById("modalText").textContent = link.dataset.text;
+        document.getElementById("historyModal").classList.add("open");
+    });
+});
+
+function closeModal() {
+    document.getElementById("historyModal").classList.remove("open");
+}
+
+document.querySelector(".modal-close").addEventListener("click", closeModal);
+document.getElementById("historyModal").addEventListener("click", event => {
+    if (event.target.id === "historyModal") closeModal();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+</script>
+
+</body>
+</html>
